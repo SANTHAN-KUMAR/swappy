@@ -1,28 +1,18 @@
-## AI CLI Account Switcher — v1.1.0
+## Swappy — v1.2.0
 
-Polished codebase, bug fixes, live streaming failover, unit test suite, and hassle-free one-line installation options.
+Renamed project to **Swappy** (`swappy` CLI, `swappy-ai` on npm/PyPI/Scoop, `SANTHAN-KUMAR/swappy` on GitHub).
 
 ### One-line install
 
 ```powershell
-irm https://raw.githubusercontent.com/SANTHAN-KUMAR/ai-cli-account-switcher/main/get.ps1 | iex
+irm https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/get.ps1 | iex
 ```
 
-Or via `uv` / `pip` / `npm` / `scoop` — see [README](https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher#quick-install-1-line).
+Or via `uv` / `pip` / `npm` (`swappy-ai`) / `scoop` — see [README](https://github.com/SANTHAN-KUMAR/swappy#quick-install-1-line).
 
-### What's new in v1.1.0
+### Highlights
 
-- **Codebase & modularity**: extracted shared `src/common.ps1` helper library, unified `codex-as` and `claude-as` via `Invoke-IsolatedCli`, added `--version` / `-v` across all CLIs, and respected `NO_COLOR`.
-- **Live output streaming in `auto-as`**: prints CLI output in real time while still detecting quota/rate-limit errors.
-- **Real CLI failover fixes**:
-  - `codex` retries now use `codex exec resume --last` (or `codex resume --last`).
-  - `claude` retries automatically pass `-c --allow-account-switch` in print mode.
-  - `opencode` skips `mcp_*` OAuth credentials by default (or accepts `--target <id>`).
-  - `Get-AgyAuthExe` now respects `PATH` directory order so test shims and user overrides work cleanly.
-- **Safety & UX**:
-  - `status` no longer creates an empty folder for nonexistent accounts.
-  - Account names are validated consistently on `remove` and `env` operations.
-  - Parent `CODEX_HOME` / `CLAUDE_CONFIG_DIR` / `env use` variables are always restored cleanly on exit.
-  - Added `ai-as env show` (inspect key names without exposing secrets) and `ai-as update`.
-  - Fixed `install.ps1` parameter bug when a CLI is not installed.
-- **Packaging & CI**: added `get.ps1`, `package.json` + `bin/*.js`, `pyproject.toml` + `ai_cli_account_switcher`, Scoop manifest, GitHub Actions CI & Release workflows, and `tests/unit.ps1`.
+- **Renamed CLI & packages**: `ai-as` -> `swappy`, package name `swappy-ai` (npm, PyPI, Scoop), env profile store migrated automatically from `~/.ai-as/env` to `~/.swappy/env`.
+- **Clean shared core** (`src/common.ps1`): unified isolated CLI launcher (`codex-as` & `claude-as`), live streaming in `auto-as`, `NO_COLOR` support, and `--version` across all commands.
+- **Real CLI failover fixes**: `codex exec resume --last`, `claude -c --allow-account-switch`, `opencode` `mcp_*` filtering (`--target` override), and `PATH`-ordered `agy-auth` lookup.
+- **CI & automated releases**: GitHub Actions test suite (`smoke.ps1`, `unit.ps1`, `failover-sim.ps1`) and automated `swappy-windows-x64.zip` release builds.

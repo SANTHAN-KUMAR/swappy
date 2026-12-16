@@ -6,10 +6,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Write-Host ''
-Write-Host '  AI CLI Account Switcher - uninstaller' -ForegroundColor Cyan
+Write-Host '  Swappy - uninstaller' -ForegroundColor Cyan
 
 $files = @(
     'common.ps1',
+    'swappy.cmd', 'swappy.ps1',
     'ai-as.cmd', 'ai-as.ps1',
     'auto-as.cmd', 'auto-as.ps1',
     'agy-as.cmd', 'agy-as.ps1', 'agy-auth.exe',
@@ -42,6 +43,7 @@ if ($RemoveAccounts) {
         (Join-Path $env:APPDATA 'agy-auth'),
         (Join-Path $env:USERPROFILE '.codex-accounts'),
         (Join-Path $env:USERPROFILE '.claude-accounts'),
+        (Join-Path $env:USERPROFILE '.swappy'),
         (Join-Path $env:USERPROFILE '.ai-as')
     )) {
         if (Test-Path -LiteralPath $p) {

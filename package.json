@@ -1,8 +1,9 @@
 {
-  "name": "ai-cli-account-switcher",
-  "version": "1.1.0",
-  "description": "One command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows.",
+  "name": "swappy-ai",
+  "version": "1.2.0",
+  "description": "Swappy: one command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows.",
   "keywords": [
+    "swappy",
     "ai",
     "cli",
     "account-switcher",
@@ -15,13 +16,13 @@
     "quota-failover",
     "windows"
   ],
-  "homepage": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher#readme",
+  "homepage": "https://github.com/SANTHAN-KUMAR/swappy#readme",
   "bugs": {
-    "url": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher/issues"
+    "url": "https://github.com/SANTHAN-KUMAR/swappy/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher.git"
+    "url": "git+https://github.com/SANTHAN-KUMAR/swappy.git"
   },
   "license": "MIT",
   "author": "SANTHAN-KUMAR",
@@ -35,8 +36,8 @@
     "node": ">=16"
   },
   "bin": {
-    "ai-cli-account-switcher": "bin/ai-as.js",
-    "ai-as": "bin/ai-as.js",
+    "swappy-ai": "bin/swappy.js",
+    "swappy": "bin/swappy.js",
     "agy-as": "bin/agy-as.js",
     "codex-as": "bin/codex-as.js",
     "claude-as": "bin/claude-as.js",
@@ -55,6 +56,6 @@
     "README.md"
   ],
   "scripts": {
-    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/smoke.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/failover-sim.ps1"
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/smoke.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/unit.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/failover-sim.ps1"
   }
 }

@@ -21,7 +21,7 @@ Example: oc-as opencode Personal
 }
 
 if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) { Show-Usage; exit 0 }
-if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("oc-as v{0}" -f (Get-AiAsVersion)); exit 0 }
+if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("oc-as v{0}" -f (Get-SwappyVersion)); exit 0 }
 
 $exe = Get-Tool 'opencode'
 if (-not $exe) { Write-Err 'opencode not found on PATH.'; exit 1 }

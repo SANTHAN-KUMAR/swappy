@@ -1,36 +1,46 @@
 #requires -Version 5.1
-# ai-as - one entry point for switching accounts across AI coding CLIs.
+# swappy - one entry point for switching accounts across AI coding CLIs.
 
 $ErrorActionPreference = 'Continue'
 . (Join-Path $PSScriptRoot 'common.ps1')
 
 $raw = @($args)
 $bin = $PSScriptRoot
-$store = Join-Path $env:USERPROFILE '.ai-as\env'
+$store = Join-Path $env:USERPROFILE '.swappy\env'
+
+# Migrate legacy ~/.ai-as/env automatically if present and ~/.swappy/env does not exist yet.
+$legacyStore = Join-Path $env:USERPROFILE '.ai-as\env'
+if (-not (Test-Path -LiteralPath $store) -and (Test-Path -LiteralPath $legacyStore)) {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $store) | Out-Null
+    try {
+        Copy-Item -LiteralPath $legacyStore -Destination $store -Recurse -Force
+    }
+    catch { }
+}
 
 function Show-Usage {
-    $ver = Get-AiAsVersion
+    $ver = Get-SwappyVersion
     @"
-ai-as v$ver - switch accounts across AI coding CLIs, then launch them.
+swappy v$ver - switch accounts across AI coding CLIs, then launch them.
 
-  ai-as setup                            guided: detect CLIs, log in accounts (once each)
-  ai-as doctor                           show installed CLIs, versions, and auth locations
-  ai-as list                             show accounts across every detected harness
-  ai-as update                           update ai-as to the latest GitHub release
+  swappy setup                            guided: detect CLIs, log in accounts (once each)
+  swappy doctor                           show installed CLIs, versions, and auth locations
+  swappy list                             show accounts across every detected harness
+  swappy update                           update Swappy to the latest GitHub release
 
-  ai-as agy <alias> [args...]            Antigravity CLI (new chat; add -c to resume)
-  ai-as codex <label> [args...]          Codex
-  ai-as claude <label> [args...]         Claude Code
-  ai-as opencode <target> <cred> [args]  OpenCode (target = integration id, cred = label/id)
+  swappy agy <alias> [args...]            Antigravity CLI (new chat; add -c to resume)
+  swappy codex <label> [args...]          Codex
+  swappy claude <label> [args...]         Claude Code
+  swappy opencode <target> <cred> [args]  OpenCode (target = integration id, cred = label/id)
 
-  ai-as auto <harness> [args...]         run once; auto-switch accounts on quota errors
-                                         e.g. ai-as auto agy -p "finish the migration"
+  swappy auto <harness> [args...]         run once; auto-switch accounts on quota errors
+                                          e.g. swappy auto agy -p "finish the migration"
 
-  ai-as env add <harness> <account>      store API keys/env vars (DPAPI-encrypted)
-  ai-as env list [harness]               list stored env profiles
-  ai-as env show <harness> <account>     list variable names in a profile (no values)
-  ai-as env use <harness> <account> -- <command> [args...]
-  ai-as env remove <harness> <account>
+  swappy env add <harness> <account>      store API keys/env vars (DPAPI-encrypted)
+  swappy env list [harness]               list stored env profiles
+  swappy env show <harness> <account>     list variable names in a profile (no values)
+  swappy env use <harness> <account> -- <command> [args...]
+  swappy env remove <harness> <account>
 
 Shortcuts also installed: agy-as, codex-as, claude-as, oc-as, auto-as.
 "@ | Write-Host
@@ -49,7 +59,7 @@ function Get-CliVersionLine([string] $Exe) {
 }
 
 function Invoke-Setup {
-    Write-Banner 'ai-as setup' 'Guided one-time account sign-in'
+    Write-Banner 'swappy setup' 'Guided one-time account sign-in'
     Write-Host ''
     $found = @()
     foreach ($h in @('agy', 'codex', 'claude', 'opencode')) {
@@ -66,7 +76,7 @@ function Invoke-Setup {
     if ($auth) { Write-Ok ("{0,-10} {1}" -f 'agy-auth', $auth) }
     if ($found.Count -eq 0 -and -not $auth) {
         Write-Host ''
-        Write-Warn 'No supported CLI found. Install one, then re-run: ai-as setup'
+        Write-Warn 'No supported CLI found. Install one, then re-run: swappy setup'
         return
     }
 
@@ -88,18 +98,18 @@ function Invoke-Setup {
                     $target = Read-Host '  OpenCode integration id (e.g. opencode, anthropic, openai)'
                     if (-not [string]::IsNullOrWhiteSpace($target)) {
                         & (Get-Tool 'opencode') auth login $target
-                        Write-Muted ("Saved. Use: ai-as opencode {0} <label-or-id>" -f $target)
+                        Write-Muted ("Saved. Use: swappy opencode {0} <label-or-id>" -f $target)
                     }
                 }
             }
         } while ($true)
     }
     Write-Host ''
-    Write-Ok 'Done. Check saved accounts with: ai-as list'
+    Write-Ok 'Done. Check saved accounts with: swappy list'
 }
 
 function Invoke-Doctor {
-    Write-Banner ("ai-as doctor (v{0})" -f (Get-AiAsVersion)) ("Install dir: {0}" -f $bin)
+    Write-Banner ("swappy doctor (v{0})" -f (Get-SwappyVersion)) ("Install dir: {0}" -f $bin)
     Write-Host ''
     foreach ($h in @('agy', 'codex', 'claude', 'opencode')) {
         $exe = Get-Tool $h
@@ -191,7 +201,7 @@ function Read-EnvProfile([string] $Harness, [string] $Account) {
 
 function Invoke-Env([string[]] $A) {
     if ($A.Count -eq 0) {
-        Write-Host 'Usage: ai-as env add|list|show|use|remove ...'
+        Write-Host 'Usage: swappy env add|list|show|use|remove ...'
         return
     }
     $op = $A[0].ToLowerInvariant()
@@ -200,7 +210,7 @@ function Invoke-Env([string[]] $A) {
         return
     }
     if ($op -eq 'show') {
-        if ($A.Count -lt 3) { Write-Err 'Usage: ai-as env show <harness> <account>'; exit 2 }
+        if ($A.Count -lt 3) { Write-Err 'Usage: swappy env show <harness> <account>'; exit 2 }
         $prof = Read-EnvProfile $A[1] $A[2]
         Write-Info ("{0}/{1} variables (values hidden):" -f $A[1], $A[2])
         foreach ($p in $prof.PSObject.Properties) {
@@ -209,7 +219,7 @@ function Invoke-Env([string[]] $A) {
         return
     }
     if ($op -eq 'add') {
-        if ($A.Count -lt 3) { Write-Err 'Usage: ai-as env add <harness> <account>'; exit 2 }
+        if ($A.Count -lt 3) { Write-Err 'Usage: swappy env add <harness> <account>'; exit 2 }
         $h = $A[1]; $acct = $A[2]
         Assert-AccountName $h
         Assert-AccountName $acct
@@ -237,7 +247,7 @@ function Invoke-Env([string[]] $A) {
         return
     }
     if ($op -in @('remove', 'rm')) {
-        if ($A.Count -lt 3) { Write-Err 'Usage: ai-as env remove <harness> <account>'; exit 2 }
+        if ($A.Count -lt 3) { Write-Err 'Usage: swappy env remove <harness> <account>'; exit 2 }
         Assert-AccountName $A[1]
         Assert-AccountName $A[2]
         $p = Join-Path $store "$($A[1])\$($A[2]).dat"
@@ -254,7 +264,7 @@ function Invoke-Env([string[]] $A) {
         # PowerShell consumes a literal '--' before $args, so accept both forms.
         $idx = 3
         if ($A.Count -gt 3 -and $A[3] -eq '--') { $idx = 4 }
-        if ($A.Count -le $idx) { Write-Err 'Usage: ai-as env use <harness> <account> [--] <command> [args...]'; exit 2 }
+        if ($A.Count -le $idx) { Write-Err 'Usage: swappy env use <harness> <account> [--] <command> [args...]'; exit 2 }
         $prof = Read-EnvProfile $A[1] $A[2]
         $cmdName = $A[$idx]
         $rest = @()
@@ -284,27 +294,27 @@ function Invoke-Env([string[]] $A) {
 function Invoke-SelfUpdate {
     $normBin = $bin.ToLowerInvariant()
     if ($normBin -like '*\node_modules\*') {
-        Write-Info 'Installed via npm. Run: npm install -g ai-cli-account-switcher@latest'
+        Write-Info 'Installed via npm. Run: npm install -g swappy-ai@latest'
         return
     }
     if ($normBin -like '*\site-packages\*' -or $normBin -like '*\uv\tools\*') {
-        Write-Info 'Installed via Python/pip/uv. Run: pip install -U ai-cli-account-switcher (or uv tool upgrade ai-cli-account-switcher)'
+        Write-Info 'Installed via Python/pip/uv. Run: pip install -U swappy-ai (or uv tool upgrade swappy-ai)'
         return
     }
-    $url = 'https://raw.githubusercontent.com/SANTHAN-KUMAR/ai-cli-account-switcher/main/get.ps1'
-    Write-Info "Downloading latest release installer..."
-    $env:AIAS_NO_SETUP = '1'
+    $url = 'https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/get.ps1'
+    Write-Info 'Downloading latest release installer...'
+    $env:SWAPPY_NO_SETUP = '1'
     try {
         $script = Invoke-RestMethod -Uri $url -UseBasicParsing
         Invoke-Expression $script
     }
     finally {
-        Remove-Item Env:AIAS_NO_SETUP -ErrorAction SilentlyContinue
+        Remove-Item Env:SWAPPY_NO_SETUP -ErrorAction SilentlyContinue
     }
 }
 
 if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) { Show-Usage; exit 0 }
-if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("ai-as v{0}" -f (Get-AiAsVersion)); exit 0 }
+if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("swappy v{0}" -f (Get-SwappyVersion)); exit 0 }
 
 $cmd = ([string]$raw[0]).ToLowerInvariant()
 $rest = @()

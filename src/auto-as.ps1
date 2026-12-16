@@ -28,7 +28,7 @@ Best used with print/scripted mode, e.g.:
   auto-as codex exec "finish the migration"
 
 Interactive TUI sessions cannot be intercepted mid-turn by any wrapper; there the switch
-must happen between turns (ai-as <harness> <label> -c).
+must happen between turns (swappy <harness> <label> -c).
 '@ | Write-Host
 }
 
@@ -65,7 +65,7 @@ function Invoke-AgyAuto([string[]] $UserArgs) {
         }
     } -Descending)
 
-    if ($accounts.Count -eq 0) { Write-Warn 'No stored agy accounts. Run: ai-as setup'; exit 1 }
+    if ($accounts.Count -eq 0) { Write-Warn 'No stored agy accounts. Run: swappy setup'; exit 1 }
 
     $tried = @()
     $n = 0
@@ -108,7 +108,7 @@ function Invoke-HomeAuto([string] $Kind, [string[]] $UserArgs) {
     if (-not $exe) { Write-Err "$Kind not found."; exit 1 }
     $root = if ($Kind -eq 'codex') { Join-Path $env:USERPROFILE '.codex-accounts' } else { Join-Path $env:USERPROFILE '.claude-accounts' }
     $marker = if ($Kind -eq 'codex') { 'auth.json' } else { '.credentials.json' }
-    if (-not (Test-Path -LiteralPath $root)) { Write-Warn "No $Kind accounts saved. Run: ai-as setup"; exit 1 }
+    if (-not (Test-Path -LiteralPath $root)) { Write-Warn "No $Kind accounts saved. Run: swappy setup"; exit 1 }
 
     $homes = @(Get-ChildItem -LiteralPath $root -Directory |
         Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName $marker) } |
@@ -265,7 +265,7 @@ function Invoke-OpenCodeAuto([string[]] $UserArgs) {
 }
 
 if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) { Show-Usage; exit 0 }
-if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("auto-as v{0}" -f (Get-AiAsVersion)); exit 0 }
+if ($raw[0] -in @('-v', '--version', 'version')) { Write-Host ("auto-as v{0}" -f (Get-SwappyVersion)); exit 0 }
 
 $kind = ([string]$raw[0]).ToLowerInvariant()
 $rest = @()

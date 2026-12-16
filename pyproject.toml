@@ -3,9 +3,9 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ai-cli-account-switcher"
-version = "1.1.0"
-description = "One command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows."
+name = "swappy-ai"
+version = "1.2.0"
+description = "Swappy: one command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
@@ -13,6 +13,7 @@ authors = [
     { name = "SANTHAN-KUMAR" },
 ]
 keywords = [
+    "swappy",
     "ai",
     "cli",
     "account-switcher",
@@ -35,28 +36,28 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher"
-Repository = "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher.git"
-Issues = "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher/issues"
+Homepage = "https://github.com/SANTHAN-KUMAR/swappy"
+Repository = "https://github.com/SANTHAN-KUMAR/swappy.git"
+Issues = "https://github.com/SANTHAN-KUMAR/swappy/issues"
 
 [project.scripts]
-ai-as = "ai_cli_account_switcher:main_ai_as"
-agy-as = "ai_cli_account_switcher:main_agy_as"
-codex-as = "ai_cli_account_switcher:main_codex_as"
-claude-as = "ai_cli_account_switcher:main_claude_as"
-oc-as = "ai_cli_account_switcher:main_oc_as"
-auto-as = "ai_cli_account_switcher:main_auto_as"
+swappy = "swappy_ai:main_swappy"
+agy-as = "swappy_ai:main_agy_as"
+codex-as = "swappy_ai:main_codex_as"
+claude-as = "swappy_ai:main_claude_as"
+oc-as = "swappy_ai:main_oc_as"
+auto-as = "swappy_ai:main_auto_as"
 
 [tool.hatch.build.targets.wheel]
-packages = ["ai_cli_account_switcher"]
+packages = ["swappy_ai"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"src" = "ai_cli_account_switcher/src"
-"vendor" = "ai_cli_account_switcher/vendor"
+"src" = "swappy_ai/src"
+"vendor" = "swappy_ai/vendor"
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "ai_cli_account_switcher/",
+    "swappy_ai/",
     "src/",
     "vendor/",
     "install.ps1",

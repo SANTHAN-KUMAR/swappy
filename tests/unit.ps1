@@ -2,7 +2,7 @@
 # Unit and integration tests for isolated CLIs, DPAPI env profiles, agy-as dry-run, and install/uninstall.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$t = Join-Path $env:TEMP ("ai-as-unit-" + [Guid]::NewGuid().ToString('N'))
+$t = Join-Path $env:TEMP ("swappy-unit-" + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $t | Out-Null
 
 $fail = 0
@@ -50,7 +50,7 @@ try {
     # 1. Install & uninstall roundtrip
     & (Join-Path $root 'install.ps1') -InstallDir $installDir -NoPathUpdate -NoSetup | Out-Null
     Assert-True (Test-Path (Join-Path $installDir 'common.ps1')) 'install.ps1 copies common.ps1'
-    Assert-True (Test-Path (Join-Path $installDir 'ai-as.ps1')) 'install.ps1 copies ai-as.ps1'
+    Assert-True (Test-Path (Join-Path $installDir 'swappy.ps1')) 'install.ps1 copies swappy.ps1'
     Assert-True (Test-Path (Join-Path $installDir 'agy-auth.exe')) 'install.ps1 copies agy-auth.exe'
 
     # 2. agy-as --dry-run (new vs resume flags)
@@ -79,25 +79,25 @@ try {
     Assert-True $badErr 'codex-as remove rejects path traversal name'
 
     # 5. DPAPI env profile store / show / use / remove
-    $envDir = Join-Path $fakeHome '.ai-as\env\demo'
+    $envDir = Join-Path $fakeHome '.swappy\env\demo'
     New-Item -ItemType Directory -Force -Path $envDir | Out-Null
     $enc = ConvertTo-SecureString -String '{"TEST_SECRET_VAR":"s3cr3t"}' -AsPlainText -Force | ConvertFrom-SecureString
     Set-Content -LiteralPath (Join-Path $envDir 'acct1.dat') -Value $enc -Encoding UTF8
 
-    $showOut = (& (Join-Path $installDir 'ai-as.ps1') env show demo acct1 *>&1 | Out-String)
-    Assert-True ($showOut -match 'TEST_SECRET_VAR' -and $showOut -notmatch 's3cr3t') 'ai-as env show lists key names without exposing values'
+    $showOut = (& (Join-Path $installDir 'swappy.ps1') env show demo acct1 *>&1 | Out-String)
+    Assert-True ($showOut -match 'TEST_SECRET_VAR' -and $showOut -notmatch 's3cr3t') 'swappy env show lists key names without exposing values'
 
-    $useOut = (& (Join-Path $installDir 'ai-as.ps1') env use demo acct1 -- printenv *>&1 | Out-String)
-    Assert-True ($useOut -match 'TEST_SECRET_VAR=s3cr3t') 'ai-as env use injects decrypted env var into child'
-    Assert-True ($null -eq $env:TEST_SECRET_VAR) 'ai-as env use cleans up env var after child exits'
+    $useOut = (& (Join-Path $installDir 'swappy.ps1') env use demo acct1 -- printenv *>&1 | Out-String)
+    Assert-True ($useOut -match 'TEST_SECRET_VAR=s3cr3t') 'swappy env use injects decrypted env var into child'
+    Assert-True ($null -eq $env:TEST_SECRET_VAR) 'swappy env use cleans up env var after child exits'
 
-    & (Join-Path $installDir 'ai-as.ps1') env remove demo acct1 | Out-Null
-    Assert-True (-not (Test-Path (Join-Path $envDir 'acct1.dat'))) 'ai-as env remove deletes profile'
+    & (Join-Path $installDir 'swappy.ps1') env remove demo acct1 | Out-Null
+    Assert-True (-not (Test-Path (Join-Path $envDir 'acct1.dat'))) 'swappy env remove deletes profile'
 
     # 6. Uninstall
     & (Join-Path $root 'uninstall.ps1') -InstallDir $installDir -RemoveAccounts | Out-Null
-    Assert-True (-not (Test-Path (Join-Path $installDir 'ai-as.ps1'))) 'uninstall.ps1 removes ai-as.ps1'
-    Assert-True (-not (Test-Path (Join-Path $fakeHome '.ai-as'))) 'uninstall.ps1 -RemoveAccounts cleans .ai-as'
+    Assert-True (-not (Test-Path (Join-Path $installDir 'swappy.ps1'))) 'uninstall.ps1 removes swappy.ps1'
+    Assert-True (-not (Test-Path (Join-Path $fakeHome '.swappy'))) 'uninstall.ps1 -RemoveAccounts cleans .swappy'
 }
 finally {
     $env:USERPROFILE = $oldProfile

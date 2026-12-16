@@ -15,7 +15,7 @@ Get-ChildItem -LiteralPath $root -Recurse -Filter *.ps1 | ForEach-Object {
 }
 
 $checks = @(
-    @{ Script = 'src\ai-as.ps1';     Expect = 'ai-as v' },
+    @{ Script = 'src\swappy.ps1';    Expect = 'swappy v' },
     @{ Script = 'src\auto-as.ps1';   Expect = 'auto-as - retry a CLI turn' },
     @{ Script = 'src\agy-as.ps1';    Expect = 'agy-as - run agy' },
     @{ Script = 'src\codex-as.ps1';  Expect = 'codex-as - run Codex' },
@@ -38,18 +38,18 @@ foreach ($c in $checks) {
 
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
 if ($nodeCmd) {
-    $nver = (& $nodeCmd.Source (Join-Path $root 'bin\ai-as.js') --version *>&1 | Out-String)
-    if ($nver -notmatch 'ai-as v\d+\.\d+\.\d+') { Write-Host 'FAIL node bin/ai-as.js --version' -ForegroundColor Red; $fail++ }
-    else { Write-Host 'OK   bin\ai-as.js --version' -ForegroundColor DarkGray }
+    $nver = (& $nodeCmd.Source (Join-Path $root 'bin\swappy.js') --version *>&1 | Out-String)
+    if ($nver -notmatch 'swappy v\d+\.\d+\.\d+') { Write-Host 'FAIL node bin/swappy.js --version' -ForegroundColor Red; $fail++ }
+    else { Write-Host 'OK   bin\swappy.js --version' -ForegroundColor DarkGray }
 }
 
 $pyCmd = Get-Command python -ErrorAction SilentlyContinue
 if ($pyCmd) {
     $env:PYTHONPATH = $root
     try {
-        $pver = (& $pyCmd.Source -m ai_cli_account_switcher --version *>&1 | Out-String)
-        if ($pver -notmatch 'ai-as v\d+\.\d+\.\d+') { Write-Host 'FAIL python -m ai_cli_account_switcher --version' -ForegroundColor Red; $fail++ }
-        else { Write-Host 'OK   python -m ai_cli_account_switcher --version' -ForegroundColor DarkGray }
+        $pver = (& $pyCmd.Source -m swappy_ai --version *>&1 | Out-String)
+        if ($pver -notmatch 'swappy v\d+\.\d+\.\d+') { Write-Host 'FAIL python -m swappy_ai --version' -ForegroundColor Red; $fail++ }
+        else { Write-Host 'OK   python -m swappy_ai --version' -ForegroundColor DarkGray }
     }
     finally {
         Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue

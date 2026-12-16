@@ -1,4 +1,4 @@
-"""Launcher shims for AI CLI Account Switcher (Windows)."""
+"""Launcher shims for Swappy (Windows)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 
 def _package_root() -> Path:
@@ -23,7 +23,7 @@ def _package_root() -> Path:
 def run_script(script_base: str, argv: list[str] | None = None) -> int:
     if sys.platform != "win32":
         print(
-            f"{script_base}: ai-cli-account-switcher currently supports Windows 10/11 x64.",
+            f"{script_base}: Swappy currently supports Windows 10/11 x64.",
             file=sys.stderr,
         )
         return 1
@@ -43,8 +43,8 @@ def run_script(script_base: str, argv: list[str] | None = None) -> int:
     return int(completed.returncode)
 
 
-def main_ai_as() -> None:
-    raise SystemExit(run_script("ai-as"))
+def main_swappy() -> None:
+    raise SystemExit(run_script("swappy"))
 
 
 def main_agy_as() -> None:

@@ -1,18 +1,18 @@
 #requires -Version 5.1
-# One-line web installer for AI CLI Account Switcher:
-#   irm https://raw.githubusercontent.com/SANTHAN-KUMAR/ai-cli-account-switcher/main/get.ps1 | iex
+# One-line web installer for Swappy:
+#   irm https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/get.ps1 | iex
 
 $ErrorActionPreference = 'Stop'
 
 if (-not [Environment]::Is64BitOperatingSystem) {
-    throw 'AI CLI Account Switcher requires 64-bit Windows.'
+    throw 'Swappy requires 64-bit Windows.'
 }
 
-$repo = 'SANTHAN-KUMAR/ai-cli-account-switcher'
-$releaseUrl = "https://github.com/$repo/releases/latest/download/ai-cli-account-switcher-windows-x64.zip"
+$repo = 'SANTHAN-KUMAR/swappy'
+$releaseUrl = "https://github.com/$repo/releases/latest/download/swappy-windows-x64.zip"
 $branchUrl = "https://github.com/$repo/archive/refs/heads/main.zip"
 
-$tmp = Join-Path $env:TEMP ("ai-as-install-" + [Guid]::NewGuid().ToString('N'))
+$tmp = Join-Path $env:TEMP ("swappy-install-" + [Guid]::NewGuid().ToString('N'))
 $zip = Join-Path $tmp 'pkg.zip'
 $ext = Join-Path $tmp 'extract'
 New-Item -ItemType Directory -Force -Path $ext | Out-Null
@@ -20,7 +20,7 @@ New-Item -ItemType Directory -Force -Path $ext | Out-Null
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     Write-Host ''
-    Write-Host '  Downloading AI CLI Account Switcher...' -ForegroundColor Cyan
+    Write-Host '  Downloading Swappy...' -ForegroundColor Cyan
 
     $downloaded = $false
     try {
@@ -44,7 +44,7 @@ try {
     }
 
     $installArgs = @{}
-    if ($env:AIAS_NO_SETUP -eq '1') { $installArgs['NoSetup'] = $true }
+    if ($env:SWAPPY_NO_SETUP -eq '1') { $installArgs['NoSetup'] = $true }
     & $installer.FullName @installArgs
 }
 finally {

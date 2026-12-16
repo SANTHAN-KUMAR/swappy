@@ -46,7 +46,7 @@ if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) {
 }
 
 if ($raw[0] -in @('-v', '--version')) {
-    Write-Host ("agy-as v{0}" -f (Get-AiAsVersion))
+    Write-Host ("agy-as v{0}" -f (Get-SwappyVersion))
     exit 0
 }
 

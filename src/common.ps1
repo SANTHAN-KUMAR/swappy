@@ -1,10 +1,10 @@
 #requires -Version 5.1
-# common.ps1 - shared helpers for ai-cli-account-switcher wrappers.
+# common.ps1 - shared helpers for Swappy wrappers.
 
-$script:AiAsVersion = '1.1.0'
+$script:SwappyVersion = '1.2.0'
 
-function Get-AiAsVersion {
-    return $script:AiAsVersion
+function Get-SwappyVersion {
+    return $script:SwappyVersion
 }
 
 function Test-ColorEnabled {
@@ -166,7 +166,7 @@ function Invoke-IsolatedCli {
     }
 
     if ($RawArgs[0] -in @('-v', '--version', 'version')) {
-        Write-Host ("{0} v{1}" -f $ScriptName, (Get-AiAsVersion))
+        Write-Host ("{0} v{1}" -f $ScriptName, (Get-SwappyVersion))
         & $setExit 0
         return
     }

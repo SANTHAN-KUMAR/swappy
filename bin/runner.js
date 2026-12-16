@@ -5,7 +5,7 @@ const path = require('path');
 
 function runWrapper(scriptBaseName) {
   if (process.platform !== 'win32') {
-    console.error(`${scriptBaseName}: ai-cli-account-switcher currently supports Windows 10/11 x64.`);
+    console.error(`${scriptBaseName}: Swappy currently supports Windows 10/11 x64.`);
     process.exit(1);
   }
 

@@ -2,7 +2,7 @@
 # Simulates a CLI that hits quota twice, then succeeds, to verify auto-as failover.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$t = Join-Path $env:TEMP 'ai-as-failover-sim'
+$t = Join-Path $env:TEMP 'swappy-failover-sim'
 Remove-Item -LiteralPath $t -Recurse -Force -ErrorAction SilentlyContinue
 $bin = Join-Path $t 'bin'
 New-Item -ItemType Directory -Force -Path $bin | Out-Null
@@ -19,24 +19,24 @@ Set-Content -LiteralPath (Join-Path $t 'list.json') -Value $payload -Encoding UT
 
 Set-Content -LiteralPath (Join-Path $bin 'agy-auth.cmd') -Value @'
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%AIAS_TEST%\fake-agauth.ps1" %*
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SWAPPY_TEST%\fake-agauth.ps1" %*
 exit /b %ERRORLEVEL%
 '@ -Encoding ASCII
 Set-Content -LiteralPath (Join-Path $bin 'agy.cmd') -Value @'
 @echo off
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%AIAS_TEST%\fake-agy.ps1" %*
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SWAPPY_TEST%\fake-agy.ps1" %*
 exit /b %ERRORLEVEL%
 '@ -Encoding ASCII
 Set-Content -LiteralPath (Join-Path $t 'fake-agauth.ps1') -Value @'
 param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $Rest)
-$t = $env:AIAS_TEST
+$t = $env:SWAPPY_TEST
 if ($Rest[0] -ieq 'list') { Get-Content -Raw (Join-Path $t 'list.json'); exit 0 }
 if ($Rest[0] -ieq 'switch') { Add-Content -LiteralPath (Join-Path $t 'switches.log') $Rest[1]; exit 0 }
 exit 0
 '@ -Encoding UTF8
 Set-Content -LiteralPath (Join-Path $t 'fake-agy.ps1') -Value @'
 param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $Rest)
-$t = $env:AIAS_TEST
+$t = $env:SWAPPY_TEST
 Add-Content -LiteralPath (Join-Path $t 'calls.log') ($Rest -join ' ')
 $n = @(Get-Content -LiteralPath (Join-Path $t 'calls.log')).Count
 if ($n -lt 3) { Write-Output 'Error: 429 rate limit exceeded'; exit 1 }
@@ -44,7 +44,7 @@ Write-Output 'OK: turn completed'
 exit 0
 '@ -Encoding UTF8
 
-$env:AIAS_TEST = $t
+$env:SWAPPY_TEST = $t
 $oldPath = $env:PATH
 $env:PATH = "$bin;$oldPath"
 try {
@@ -53,7 +53,7 @@ try {
 }
 finally {
     $env:PATH = $oldPath
-    Remove-Item Env:AIAS_TEST -ErrorAction SilentlyContinue
+    Remove-Item Env:SWAPPY_TEST -ErrorAction SilentlyContinue
 }
 
 $switches = @(Get-Content -LiteralPath (Join-Path $t 'switches.log'))
