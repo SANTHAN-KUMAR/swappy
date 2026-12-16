@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Swappy
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `swappy auto claude -p "..."`
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `swappy doctor`
+      description: Paste `swappy doctor` output (remove any sensitive paths if needed).
+      render: text
+  - type: input
+    id: os
+    attributes:
+      label: Windows & PowerShell version
+      placeholder: Windows 11 24H2 / PowerShell 5.1
+    validations:
+      required: true

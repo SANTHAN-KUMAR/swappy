@@ -1,105 +1,184 @@
-# Swappy
+<div align="center">
 
-[![Release](https://img.shields.io/github/v/release/SANTHAN-KUMAR/swappy?style=flat-square)](https://github.com/SANTHAN-KUMAR/swappy/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/SANTHAN-KUMAR/swappy/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/SANTHAN-KUMAR/swappy/actions)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?style=flat-square)](https://github.com/SANTHAN-KUMAR/swappy)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+<img src="https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/assets/banner.svg" alt="Swappy - Multi-account switcher and automatic quota failover for AI coding CLIs on Windows" width="100%"/>
 
-**One command, many accounts.** Save each login once, then launch **Antigravity (`agy`)**, **Codex**, **Claude Code**, **OpenCode**, or any API-key CLI under the account you want — with automatic quota failover when a turn hits a rate limit.
+<br/><br/>
 
-> Built for Windows 10/11 x64 (`PowerShell 5.1+`). Zero external runtime required for the PowerShell installer; optional `npm` and `pip`/`uv` packages (`swappy-ai`) also included.
+[![GitHub Release](https://img.shields.io/github/v/release/SANTHAN-KUMAR/swappy?style=for-the-badge&color=38bdf8)](https://github.com/SANTHAN-KUMAR/swappy/releases)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/SANTHAN-KUMAR/swappy/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/SANTHAN-KUMAR/swappy/actions)
+[![Windows x64](https://img.shields.io/badge/Windows_10%2F11-x64-0078D4?style=for-the-badge&logo=windows)](https://github.com/SANTHAN-KUMAR/swappy/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge)](LICENSE)
+
+<p>
+  <strong>Switch accounts and auto-failover quota limits across Antigravity (<code>agy</code>), OpenAI Codex, Claude Code, and OpenCode on Windows.</strong>
+</p>
+
+<p>
+  <a href="#install">Install</a> &bull;
+  <a href="#quick-start">Quick Start</a> &bull;
+  <a href="#automatic-quota-failover">Quota Failover</a> &bull;
+  <a href="#how-isolation-works">How It Works</a> &bull;
+  <a href="#encrypted-env-profiles">Env Profiles</a>
+</p>
+
+</div>
 
 ---
 
-## Quick Install (1-Line)
+If you juggle personal, work, or team accounts across AI coding CLIs, hitting a 5-hour or weekly rate limit mid-task usually means logging out, re-authenticating in a browser, and losing your active session.
 
-### PowerShell (recommended — zero dependencies)
+**Swappy** keeps every login saved locally and lets you launch any CLI under a named account in one command. When running scripted or print turns with `swappy auto`, it catches rate-limit errors, switches to the next account with available quota, and resumes the same conversation automatically.
+
+## Install
+
+Requires **Windows 10/11 (x64)** and **PowerShell 5.1+** (pre-installed on Windows).
+
+### PowerShell (zero dependencies)
 
 ```powershell
 irm https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/get.ps1 | iex
 ```
 
-### Python (`uv` or `pip`)
+### Scoop, uv, pip, or npm
 
-```powershell
-# Using uv (installs isolated CLI shims on PATH)
-uv tool install git+https://github.com/SANTHAN-KUMAR/swappy.git
-
-# Or using pip
-pip install git+https://github.com/SANTHAN-KUMAR/swappy.git
-```
-
-### Node / npm
-
-```powershell
-npm install -g swappy-ai
-# or run directly without installing:
-npx swappy-ai setup
-```
-
-### Scoop
+<table>
+<tr>
+<th>Method</th>
+<th>Command</th>
+</tr>
+<tr>
+<td><strong>Scoop</strong></td>
+<td>
 
 ```powershell
 scoop install https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/scoop/swappy-ai.json
 ```
 
-### Manual Zip
+</td>
+</tr>
+<tr>
+<td><strong>uv</strong></td>
+<td>
 
-1. Download **`swappy-windows-x64.zip`** from [Releases](https://github.com/SANTHAN-KUMAR/swappy/releases).
-2. Unzip anywhere (e.g. `C:\Tools\swappy`) and double-click **`install.cmd`** (or run `powershell -ExecutionPolicy Bypass -File install.ps1`).
-3. Open a **new** terminal.
+```powershell
+uv tool install git+https://github.com/SANTHAN-KUMAR/swappy.git
+```
+
+</td>
+</tr>
+<tr>
+<td><strong>pip</strong></td>
+<td>
+
+```powershell
+pip install git+https://github.com/SANTHAN-KUMAR/swappy.git
+```
+
+</td>
+</tr>
+<tr>
+<td><strong>npm</strong></td>
+<td>
+
+```powershell
+npm install -g git+https://github.com/SANTHAN-KUMAR/swappy.git
+```
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><strong>Manual zip install</strong> (no terminal needed)</summary>
+
+1. Download `swappy-windows-x64.zip` from [Releases](https://github.com/SANTHAN-KUMAR/swappy/releases/latest).
+2. Extract it anywhere, for example `C:\Tools\swappy`.
+3. Double-click `install.cmd` (or run `powershell -ExecutionPolicy Bypass -File install.ps1`).
+4. Open a new terminal so the updated `PATH` takes effect.
+
+</details>
 
 ---
 
-## Guided Setup
+## Quick Start
+
+Run guided setup once to detect your installed CLIs and sign in to each account:
 
 ```powershell
 swappy setup
 ```
 
-`setup` detects installed CLIs and walks through signing in once per account. Verify anytime with:
+Check your environment and saved accounts anytime:
 
 ```powershell
-swappy doctor     # installed CLIs, versions, and auth locations
-swappy list       # every saved account across all harnesses
+swappy doctor
+swappy list
 ```
 
----
+Example `swappy doctor` output:
 
-## Daily Use
+```text
+  swappy doctor (v1.2.0)
+  Install dir: C:\Users\kiran\.local\bin
+
+  [+] agy        C:\Users\kiran\AppData\Local\agy\bin\agy.EXE (1.5.32)
+      switcher : C:\Users\kiran\.local\bin\agy-auth.exe
+      keyring  : gemini / antigravity
+  [+] codex      C:\Users\kiran\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe (codex-cli 0.177.4)
+      homes    : C:\Users\kiran\.codex-accounts (2 saved)
+  [+] claude     C:\Users\kiran\.local\bin\claude.exe (2.1.346 (Claude Code))
+      homes    : C:\Users\kiran\.claude-accounts (0 saved)
+  [+] opencode   C:\Users\kiran\AppData\Roaming\npm\opencode.cmd (opencode v2.0.24)
+      db       : C:\Users\kiran\.local\share\opencode\opencode.db
+
+  env profiles : C:\Users\kiran\.swappy\env (0 saved)
+```
+
+Launch any CLI under a saved label:
 
 ```powershell
 swappy agy personal --dangerously-skip-permissions     # Antigravity CLI, new chat
-swappy agy personal -c --dangerously-skip-permissions  # resume this folder's last chat
+swappy agy personal -c --dangerously-skip-permissions  # resume last chat in this folder
 
-swappy codex work                                      # Codex as "work"
+swappy codex work                                      # Codex using "work" home
 swappy codex work resume --last                        # resume last Codex session
 
-swappy claude work                                     # Claude Code as "work"
-swappy claude work -c                                  # resume last Claude chat
+swappy claude work                                     # Claude Code using "work" config
+swappy claude work -c                                  # resume last Claude session
 
 swappy opencode opencode Personal                      # OpenCode provider account
 ```
 
-Shortcut commands are installed on `PATH` too: `agy-as`, `codex-as`, `claude-as`, `oc-as`, `auto-as`.
+Direct shortcuts are also placed on `PATH`: `agy-as`, `codex-as`, `claude-as`, `oc-as`, and `auto-as`.
 
-### Command Cheat Sheet
+### Command Reference
 
-| Command | Purpose |
+| Command | Description |
 |---|---|
-| `swappy setup` | Interactive one-time login wizard |
-| `swappy doctor` | Check installed CLIs, versions, and account stores |
+| `swappy setup` | Guided one-time login for detected CLIs |
+| `swappy doctor` | Show installed CLI paths, versions, and account counts |
 | `swappy list` (`ls`) | List all saved accounts across every harness |
-| `swappy update` | Update Swappy to the latest release |
+| `swappy update` | Update Swappy to the latest GitHub release |
 | `swappy <cli> <label> [args...]` | Launch `agy`, `codex`, `claude`, or `opencode` as `<label>` |
-| `swappy auto <cli> [args...]` | Run once; auto-switch accounts and resume on quota errors |
-| `swappy env add\|list\|show\|use\|remove` | Manage DPAPI-encrypted API key / env var profiles |
+| `swappy auto <cli> [args...]` | Run once and auto-switch + resume on quota errors |
+| `swappy env add\|list\|show\|use\|remove` | Manage DPAPI-encrypted environment variable profiles |
 
 ---
 
-## Zero-Touch Quota Failover
+## Automatic Quota Failover
 
-Start once with `auto`; it streams live output, catches quota/rate-limit errors (`429`, `resource_exhausted`, `rate limit`, `usage limit`, etc.), switches to the next account (highest remaining quota first for `agy`), and resumes **the same conversation**:
+`swappy auto` streams live CLI output, watches for rate-limit or quota errors (`429`, `resource_exhausted`, `rate limit`, `usage limit`, `too many requests`), switches to the next account, and replays the turn in the same conversation:
+
+```mermaid
+flowchart LR
+    A["swappy auto &lt;cli&gt; ..."] --> B["Run on account #1"]
+    B --> C{"Exit 0 and no quota error?"}
+    C -- Yes --> D["Done"]
+    C -- "No (non-quota error)" --> E["Stop and return exit code"]
+    C -- "No (quota / 429)" --> F["Switch to next account"]
+    F --> G["Resume same session (-c / resume --last)"]
+    G --> B
+```
 
 ```powershell
 swappy auto agy -p "finish the migration" --dangerously-skip-permissions
@@ -108,71 +187,80 @@ swappy auto claude -p "finish the migration"
 swappy auto opencode run "finish the migration"
 ```
 
-- **`agy`**: sorted by remaining 5-hour / weekly quota via `agy-auth list --json`.
-- **`codex`**: automatically translates retries to `codex exec resume --last` (or `codex resume --last`).
-- **`claude`**: automatically passes `-c --allow-account-switch` in print mode so another account can continue the session.
-- **`opencode`**: skips `mcp_*` OAuth entries by default (pass `--target <id>` to restrict to one provider).
+Per-CLI behavior on failover:
 
-> **Honest limitation:** automatic failover works for print/scripted turns where a failed turn can be replayed. An interactive full-screen TUI cannot be intercepted mid-turn by any wrapper — switch between turns with `swappy <cli> <label> -c`.
+| CLI | Account ordering | Retry mechanism |
+|---|---|---|
+| `agy` | Highest remaining 5-hour / weekly quota first (`agy-auth list --json`) | Adds `-c` if no resume flag was passed |
+| `codex` | Most recently used account home first | Translates `codex exec ...` to `codex exec resume --last ...` (or `codex resume --last`) |
+| `claude` | Most recently used config dir first | Adds `-c` and `--allow-account-switch` in print mode (`-p`) |
+| `opencode` | Provider credentials (skips `mcp_*` OAuth entries unless `--target <id>` is given) | Adds `-c` after switching active credential |
 
-### Parallel Sessions
-
-- **Codex** and **Claude Code** use isolated per-account directories (`CODEX_HOME` / `CLAUDE_CONFIG_DIR`) and restore your parent shell environment on exit. Two terminals can run different accounts simultaneously.
-- **`agy`** stores one global credential swapped at launch. Run different folders/accounts one at a time and always launch via `swappy` / `agy-as`.
+> **Scope limit:** Automatic failover applies to non-interactive or scripted turns (`-p`, `exec`, `run`), where a failed turn can be replayed. Full-screen interactive TUI sessions cannot be intercepted mid-turn by a wrapper; in a TUI, switch manually between turns with `swappy <cli> <label> -c`.
 
 ---
 
-## Any Other CLI (Encrypted Env Profiles)
+## How Isolation Works
 
-Generic **env profiles** cover any tool authenticated via environment variables (`gemini`, `aider`, custom scripts, API keys). Values are encrypted with **Windows DPAPI** for your user account:
+| Harness | Credential Store | Isolation Method | Parallel Terminals |
+|---|---|---|---|
+| Antigravity (`agy`) | Windows Credential Manager (`gemini / antigravity`) | Bundled `agy-auth.exe` swaps active keyring credential at launch | No (one global token at a time) |
+| Codex | `%USERPROFILE%\.codex-accounts\<name>\auth.json` | Isolated `CODEX_HOME` per process, restored on exit | Yes |
+| Claude Code | `%USERPROFILE%\.claude-accounts\<name>\.credentials.json` | Isolated `CLAUDE_CONFIG_DIR` per process, restored on exit | Yes |
+| OpenCode | `%USERPROFILE%\.local\share\opencode\opencode.db` | Native `opencode auth switch <target> <cred>` | Uses shared DB |
+| Any other CLI | `%USERPROFILE%\.swappy\env\<harness>\<name>.dat` | Windows DPAPI-encrypted JSON injected per child process | Yes |
+
+Nothing in Swappy uploads, logs, or transmits credentials. Keep a backup of `%APPDATA%\agy-auth\encryption.key`; without it, saved `agy` account snapshots cannot be decrypted.
+
+---
+
+## Encrypted Env Profiles
+
+For tools that authenticate via environment variables (Gemini CLI, Aider, custom scripts, or raw API keys), Swappy encrypts key-value pairs using Windows DPAPI tied to your local user account:
 
 ```powershell
 swappy env add gemini personal
 swappy env list
-swappy env show gemini personal                # variable names only (values hidden)
+swappy env show gemini personal                 # prints variable names only
 swappy env use gemini personal -- gemini -p "hello"
 swappy env remove gemini personal
 ```
 
-`env use` injects variables only for that child process and restores your shell afterward.
+`swappy env use` sets the variables only for that child process and restores your shell environment afterward.
 
 ---
 
-## How Auth Is Stored
+<details>
+<summary><strong>Where files are stored</strong></summary>
 
-| Harness | Auth Location | Switching Mechanism |
-|---|---|---|
-| `agy` | Windows Credential Manager (`gemini / antigravity`) | Bundled `agy-auth.exe` swaps credential at launch |
-| Codex | `~/.codex-accounts/<name>/auth.json` | Isolated `CODEX_HOME` per account |
-| Claude Code | `~/.claude-accounts/<name>/.credentials.json` | Isolated `CLAUDE_CONFIG_DIR` per account |
-| OpenCode | SQLite (`~/.local/share/opencode/opencode.db`) | `opencode auth switch <target> <credential>` |
-| Generic CLIs | `~/.swappy/env/<harness>/<name>.dat` | DPAPI-encrypted JSON injected per process |
-
-| Installed Path | Contents |
+| Path | Contents |
 |---|---|
-| `%USERPROFILE%\.local\bin\` | `swappy` + 5 shortcut wrappers (`.ps1` + `.cmd`) + `common.ps1` + `agy-auth.exe` |
-| `%APPDATA%\agy-auth\` | Encrypted `agy` snapshots + `encryption.key` |
+| `%USERPROFILE%\.local\bin\` | `swappy`, `agy-as`, `codex-as`, `claude-as`, `oc-as`, `auto-as` (`.ps1` + `.cmd`), `common.ps1`, and `agy-auth.exe` |
+| `%APPDATA%\agy-auth\` | Encrypted `agy` account snapshots and `encryption.key` |
+| `%USERPROFILE%\.codex-accounts\<name>\` | Isolated Codex home directories (`config.toml` seeded on first use) |
+| `%USERPROFILE%\.claude-accounts\<name>\` | Isolated Claude Code config directories (`settings.json` seeded on first use) |
+| `%USERPROFILE%\.swappy\env\<harness>\<name>.dat` | DPAPI-encrypted environment profiles |
 
-> **Important:** back up `%APPDATA%\agy-auth\encryption.key` — without it, saved `agy` snapshots cannot be restored.
+</details>
 
-Nothing in this repository reads, uploads, or transmits your credentials.
-
----
-
-## Troubleshooting
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
 | Symptom | Fix |
 |---|---|
-| `'swappy' is not recognized` | Open a new terminal (`PATH` applies to new processes). |
-| PowerShell execution policy block | Use the `.cmd` shims (`install.cmd`, `swappy.cmd`), or install via `npm`/`uv`/`get.ps1`. |
-| `agy` says "Please sign in" | Run `swappy agy <label>` again; a running `agy` process keeps its startup token. |
-| `agy-auth` prints "update available" | Harmless upstream notice from the bundled binary. |
-| OpenCode list shows duplicate labels | Use credential IDs (`swappy list`) when switching manually. |
-| Account folder corrupted | `codex-as remove <name>` / `claude-as remove <name>`, then log in again. |
+| `'swappy' is not recognized` | Open a new terminal so the updated user `PATH` is loaded. |
+| PowerShell execution policy warning | Run the `.cmd` shims (`swappy.cmd`, `install.cmd`) or install via `get.ps1`. |
+| `agy` still asks to sign in | Run `swappy agy <label>` again; an already-running `agy` process holds its startup token. |
+| `agy-auth` prints "update available" | Upstream notice from the bundled `agy-auth.exe` binary; safe to ignore. |
+| OpenCode shows duplicate account labels | Pass the credential ID shown in `swappy list` instead of the label. |
+| Corrupted Codex or Claude folder | Run `codex-as remove <name>` or `claude-as remove <name>`, then log in again. |
 
----
+</details>
 
-## Development & Testing
+<details>
+<summary><strong>Development, tests, and uninstall</strong></summary>
+
+Run the full local test suite:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/smoke.ps1
@@ -180,16 +268,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/unit.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/failover-sim.ps1
 ```
 
-## Uninstall
+Uninstall Swappy:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File uninstall.ps1
 ```
 
-Add `-RemoveAccounts` to also delete saved account directories and DPAPI env profiles.
+Add `-RemoveAccounts` to also delete saved Codex/Claude folders, DPAPI env profiles, and `agy-auth` snapshots.
+
+</details>
+
+---
 
 ## License & Credits
 
-MIT — see [LICENSE](LICENSE). Third-party notices in [NOTICE.md](NOTICE.md).
+MIT ([LICENSE](LICENSE)). Third-party attribution for the bundled `agy-auth.exe` binary is in [NOTICE.md](NOTICE.md). Security reporting policy is in [SECURITY.md](SECURITY.md).
 
 Built around official CLIs. Not affiliated with Google, OpenAI, Anthropic, or Anomaly.

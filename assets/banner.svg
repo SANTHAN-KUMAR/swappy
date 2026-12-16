@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Swappy - Multi-account switcher and quota failover for AI coding CLIs">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="pillGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle glow orbs -->
+  <circle cx="190" cy="70" r="140" fill="#38bdf8" opacity="0.07"/>
+  <circle cx="980" cy="240" r="170" fill="#34d399" opacity="0.06"/>
+
+  <!-- Left: Logo mark + Title -->
+  <g transform="translate(64, 62)">
+    <!-- Swap icon container -->
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="#0f172a" stroke="url(#accent)" stroke-width="2.5"/>
+    <!-- Two opposing swap arrows -->
+    <path d="M 18 24 H 42 L 35 17" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 46 40 H 22 L 29 47" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Wordmark -->
+    <text x="84" y="45" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="46" font-weight="800" fill="#f8fafc" letter-spacing="-1">swappy</text>
+    <rect x="262" y="16" width="66" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="295" y="32" font-family="Cascadia Code, Consolas, monospace" font-size="12" font-weight="600" fill="#38bdf8" text-anchor="middle">v1.2.0</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="102" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="20" fill="#cbd5e1">
+      Multi-account switcher and automatic quota failover for AI coding CLIs on Windows.
+    </text>
+
+    <!-- Supported CLI pills -->
+    <g transform="translate(0, 130)" font-family="Cascadia Code, Consolas, monospace" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="72" height="32" rx="8" fill="url(#pillGlow)" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="36" y="21" fill="#7dd3fc" text-anchor="middle">agy</text>
+
+      <rect x="84" y="0" width="90" height="32" rx="8" fill="url(#pillGlow)" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="129" y="21" fill="#6ee7b7" text-anchor="middle">codex</text>
+
+      <rect x="186" y="0" width="98" height="32" rx="8" fill="url(#pillGlow)" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="235" y="21" fill="#a5b4fc" text-anchor="middle">claude</text>
+
+      <rect x="296" y="0" width="112" height="32" rx="8" fill="url(#pillGlow)" stroke="#f472b6" stroke-opacity="0.45"/>
+      <text x="352" y="21" fill="#f9a8d4" text-anchor="middle">opencode</text>
+
+      <rect x="420" y="0" width="134" height="32" rx="8" fill="url(#pillGlow)" stroke="#fbbf24" stroke-opacity="0.4"/>
+      <text x="487" y="21" fill="#fcd34d" text-anchor="middle">dpapi env</text>
+    </g>
+  </g>
+
+  <!-- Right: Mini terminal preview card -->
+  <g transform="translate(730, 48)">
+    <rect x="0" y="0" width="406" height="224" rx="12" fill="#060a14" stroke="#334155" stroke-width="1.5"/>
+    <!-- Window dots -->
+    <circle cx="20" cy="18" r="5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="38" cy="18" r="5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="56" cy="18" r="5" fill="#22c55e" opacity="0.85"/>
+    <text x="203" y="22" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#64748b" text-anchor="middle">PowerShell</text>
+    <line x1="0" y1="34" x2="406" y2="34" stroke="#1e293b" stroke-width="1"/>
+
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="12.5">
+      <text x="16" y="60" fill="#64748b">&gt;</text>
+      <text x="30" y="60" fill="#f8fafc">swappy auto claude -p "fix auth"</text>
+
+      <text x="16" y="88" fill="#38bdf8">[1] START as work (as requested)</text>
+      <text x="16" y="110" fill="#fbbf24">[!] Quota hit on work; switching...</text>
+
+      <text x="16" y="138" fill="#38bdf8">[2] RESUME as personal (same chat)</text>
+      <text x="16" y="160" fill="#94a3b8">Patch applied and tests passing.</text>
+      <text x="16" y="184" fill="#34d399">[+] Done on personal.</text>
+    </g>
+  </g>
+
+  <!-- Bottom accent bar -->
+  <rect x="64" y="290" width="1072" height="3" rx="1.5" fill="url(#accent)" opacity="0.7"/>
+</svg>
