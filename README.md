@@ -14,6 +14,7 @@
 </p>
 
 <p>
+  <a href="https://santhan-kumar.github.io/swappy/">Website</a> &bull;
   <a href="#install">Install</a> &bull;
   <a href="#quick-start">Quick Start</a> &bull;
   <a href="#automatic-quota-failover">Quota Failover</a> &bull;

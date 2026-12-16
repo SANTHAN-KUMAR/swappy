@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swappy — Multi-Account Switcher & Quota Failover for AI CLIs</title>
+  <meta name="description" content="Switch accounts in one command and auto-failover quota limits across Antigravity (agy), OpenAI Codex, Claude Code, and OpenCode on Windows." />
+  <meta name="keywords" content="swappy, claude code multi account, codex account switcher, antigravity agy, opencode auth switch, rate limit failover, windows cli, dpapi" />
+  <meta name="author" content="SANTHAN-KUMAR" />
+  <link rel="canonical" href="https://santhan-kumar.github.io/swappy/" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://santhan-kumar.github.io/swappy/" />
+  <meta property="og:title" content="Swappy — Multi-Account Switcher & Quota Failover for AI CLIs" />
+  <meta property="og:description" content="Save each login once, switch accounts cleanly, and auto-resume turns across Antigravity (agy), Codex, Claude Code, and OpenCode on Windows." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/assets/banner.svg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Swappy — Multi-Account Switcher & Quota Failover for AI CLIs" />
+  <meta name="twitter:description" content="Multi-account switcher and automatic rate-limit failover for agy, Codex, Claude Code, and OpenCode on Windows." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/assets/banner.svg" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Swappy",
+      "alternateName": "swappy-ai",
+      "softwareVersion": "1.2.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://santhan-kumar.github.io/swappy/",
+      "downloadUrl": "https://github.com/SANTHAN-KUMAR/swappy/releases/latest/download/swappy-windows-x64.zip",
+      "codeRepository": "https://github.com/SANTHAN-KUMAR/swappy",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Multi-account switcher and automatic quota failover for Antigravity (agy), OpenAI Codex, Claude Code, OpenCode, and DPAPI-encrypted environment profiles on Windows."
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Swappy home">
+        <img src="logo.svg" alt="" width="28" height="28" />
+        <span class="brand-name">swappy</span>
+        <span class="version-pill">v1.2.0</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#install">Install</a>
+        <a href="#failover">Failover</a>
+        <a href="#isolation">Isolation</a>
+        <a href="#commands">Commands</a>
+        <a class="nav-cta" href="https://github.com/SANTHAN-KUMAR/swappy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Asymmetric split with interactive Switchboard Console -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">WINDOWS 10/11 X64 &bull; POWERSHELL 5.1+ &bull; MIT</div>
+          <h1>Stop re-logging into your AI CLIs when quota hits.</h1>
+          <p class="lede">
+            Save personal, work, and team logins once. Launch <strong>Antigravity (<code>agy</code>)</strong>,
+            <strong>Codex</strong>, <strong>Claude Code</strong>, or <strong>OpenCode</strong> under any label,
+            or let <code>swappy auto</code> catch 429 rate limits and resume the same session on the next account.
+          </p>
+
+          <div class="install-box" id="install">
+            <div class="install-tabs" role="tablist" aria-label="Install method">
+              <button class="tab-btn is-active" role="tab" aria-selected="true" data-install="ps">PowerShell</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-install="scoop">Scoop</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-install="uv">uv</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-install="pip">pip</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-install="npm">npm</button>
+            </div>
+            <div class="cmd-bar">
+              <code id="install-cmd">irm https://raw.githubusercontent.com/SANTHAN-KUMAR/swappy/main/get.ps1 | iex</code>
+              <button class="copy-btn" id="copy-install" type="button" aria-label="Copy install command">Copy</button>
+            </div>
+            <p class="install-hint" id="install-hint">Zero dependencies. Installs into <code>%USERPROFILE%\.local\bin</code> with bundled <code>agy-auth.exe</code>.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-secondary" href="https://github.com/SANTHAN-KUMAR/swappy/releases/latest" target="_blank" rel="noopener">
+              Download ZIP Release
+            </a>
+            <a class="btn-ghost" href="#commands">Read Command Reference &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Differentiation Anchor: Interactive Switchboard Console -->
+        <aside class="console-card" aria-label="Interactive CLI switcher preview">
+          <div class="console-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="chrome-title">switchboard &mdash; live replay</div>
+            <button class="replay-btn" id="replay-btn" type="button">Replay</button>
+          </div>
+
+          <div class="harness-strip" role="tablist" aria-label="Select CLI harness">
+            <button class="harness-btn is-active" role="tab" aria-selected="true" data-harness="claude">claude</button>
+            <button class="harness-btn" role="tab" aria-selected="false" data-harness="codex">codex</button>
+            <button class="harness-btn" role="tab" aria-selected="false" data-harness="agy">agy</button>
+            <button class="harness-btn" role="tab" aria-selected="false" data-harness="opencode">opencode</button>
+            <button class="harness-btn" role="tab" aria-selected="false" data-harness="env">env</button>
+          </div>
+
+          <div class="console-meta">
+            <div><span class="meta-k">Isolation</span> <span class="meta-v" id="meta-iso">CLAUDE_CONFIG_DIR per account</span></div>
+            <div><span class="meta-k">Retry flag</span> <span class="meta-v" id="meta-retry">-c --allow-account-switch</span></div>
+          </div>
+
+          <pre class="console-screen" id="console-screen" aria-live="polite"></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Strip: 4 Concrete Facts -->
+    <section class="ledger-strip" aria-label="Architecture guarantees">
+      <div class="shell ledger-grid">
+        <div class="ledger-item">
+          <div class="ledger-num">01</div>
+          <div>
+            <h2>Local-only auth</h2>
+            <p>No cloud proxy, no telemetry, no daemon. Credentials stay in native keyrings, isolated folders, or Windows DPAPI.</p>
+          </div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num">02</div>
+          <div>
+            <h2>Quota-aware order</h2>
+            <p>For <code>agy</code>, accounts sort by highest remaining 5-hour and weekly quota before launching.</p>
+          </div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num">03</div>
+          <div>
+            <h2>Same conversation</h2>
+            <p>On 429 / rate-limit errors, <code>swappy auto</code> replays the failed turn with the CLI's native resume flag.</p>
+          </div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num">04</div>
+          <div>
+            <h2>Clean shell exit</h2>
+            <p>Per-process variables like <code>CODEX_HOME</code>, <code>CLAUDE_CONFIG_DIR</code>, and DPAPI keys are restored when the child exits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Failover Flow -->
+    <section class="section" id="failover">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">QUOTA FAILOVER</span>
+          <h2>How <code>swappy auto</code> recovers a rate-limited turn</h2>
+          <p>Works for scripted and print invocations (<code>-p</code>, <code>exec</code>, <code>run</code>), streaming output live while scanning for quota exhaustion.</p>
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="pipe-tag">STEP 01</span>
+            <h3>Launch primary</h3>
+            <p>Picks the healthiest account (quota order for <code>agy</code>, most recent home for Codex and Claude).</p>
+            <code>swappy auto claude -p "fix tests"</code>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="pipe-tag warn">STEP 02</span>
+            <h3>Detect 429 / quota</h3>
+            <p>Matches <code>429</code>, <code>resource_exhausted</code>, <code>rate limit</code>, or <code>usage limit</code>. Non-quota failures stop immediately.</p>
+            <code>[!] Quota hit on work; switching...</code>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">&rarr;</div>
+          <div class="pipe-step">
+            <span class="pipe-tag ok">STEP 03</span>
+            <h3>Switch &amp; resume</h3>
+            <p>Activates the next account and injects the CLI's exact resume flag so context carries over.</p>
+            <code>-c --allow-account-switch</code>
+          </div>
+        </div>
+
+        <p class="honest-note">
+          <strong>Honest boundary:</strong> Interactive full-screen TUIs cannot be intercepted mid-turn by any external wrapper. When a TUI hits a limit, exit and continue with <code>swappy &lt;cli&gt; &lt;next-account&gt; -c</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Isolation Table -->
+    <section class="section section-alt" id="isolation">
+      <div class="shell">
+        <div class="section-head">
+          <span class="eyebrow">HARNESS MATRIX</span>
+          <h2>How each CLI is isolated</h2>
+          <p>Different CLIs store tokens differently. Swappy uses each tool's native isolation mechanism instead of hacking config files mid-flight.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CLI</th>
+                <th>Credential Store</th>
+                <th>Switching Mechanism</th>
+                <th>Parallel Terminals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Antigravity</strong> (<code>agy</code>)</td>
+                <td>Windows Credential Manager (<code>gemini / antigravity</code>)</td>
+                <td>Bundled <code>agy-auth.exe</code> swaps active credential at launch</td>
+                <td>No (single global token)</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI Codex</strong></td>
+                <td><code>%USERPROFILE%\.codex-accounts\&lt;name&gt;\auth.json</code></td>
+                <td>Isolated <code>CODEX_HOME</code> per child process</td>
+                <td><span class="badge-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td><code>%USERPROFILE%\.claude-accounts\&lt;name&gt;\.credentials.json</code></td>
+                <td>Isolated <code>CLAUDE_CONFIG_DIR</code> per child process</td>
+                <td><span class="badge-yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td><strong>OpenCode</strong></td>
+                <td><code>%USERPROFILE%\.local\share\opencode\opencode.db</code></td>
+                <td>Native <code>opencode auth switch &lt;target&gt; &lt;cred&gt;</code></td>
+                <td>Shared SQLite DB</td>
+              </tr>
+              <tr>
+                <td><strong>Any API-Key CLI</strong></td>
+                <td><code>%USERPROFILE%\.swappy\env\&lt;harness&gt;\&lt;name&gt;.dat</code></td>
+                <td>Windows DPAPI-encrypted JSON injected per process</td>
+                <td><span class="badge-yes">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commands & Doctor preview -->
+    <section class="section" id="commands">
+      <div class="shell split-commands">
+        <div>
+          <span class="eyebrow">DAILY WORKFLOW</span>
+          <h2>One entry point, plus direct shims</h2>
+          <p class="section-sub">Use <code>swappy</code> for everything or call the shortcut shims (<code>agy-as</code>, <code>codex-as</code>, <code>claude-as</code>, <code>oc-as</code>, <code>auto-as</code>) directly.</p>
+
+          <dl class="cmd-list">
+            <div class="cmd-row">
+              <dt><code>swappy setup</code></dt>
+              <dd>Detect installed CLIs and walk through signing in once per account.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy doctor</code></dt>
+              <dd>Verify installed binaries, versions, and local account counts.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy list</code></dt>
+              <dd>List every saved account and readiness status across all CLIs.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy &lt;cli&gt; &lt;label&gt; [args]</code></dt>
+              <dd>Launch <code>agy</code>, <code>codex</code>, <code>claude</code>, or <code>opencode</code> under a chosen account.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy auto &lt;cli&gt; [args]</code></dt>
+              <dd>Run once and rotate accounts automatically if quota runs out.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy env add|show|use|remove</code></dt>
+              <dd>Store DPAPI-encrypted API keys for Gemini CLI, Aider, or custom scripts.</dd>
+            </div>
+            <div class="cmd-row">
+              <dt><code>swappy update</code></dt>
+              <dd>Self-update to the latest GitHub release in one command.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-title">$ swappy doctor</div>
+          <pre><code>  swappy doctor (v1.2.0)
+  Install dir: C:\Users\kiran\.local\bin
+
+  <span class="t-ok">[+]</span> agy        ...\agy\bin\agy.EXE (1.5.32)
+      switcher : ...\agy-auth.exe
+      keyring  : gemini / antigravity
+  <span class="t-ok">[+]</span> codex      ...\Codex\bin\codex.exe (codex-cli 0.177.4)
+      homes    : C:\Users\kiran\.codex-accounts (2 saved)
+  <span class="t-ok">[+]</span> claude     ...\.local\bin\claude.exe (2.1.346)
+      homes    : C:\Users\kiran\.claude-accounts (0 saved)
+  <span class="t-ok">[+]</span> opencode   ...\npm\opencode.cmd (opencode v2.0.24)
+      db       : ...\.local\share\opencode\opencode.db
+
+  env profiles : C:\Users\kiran\.swappy\env (0 saved)</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>Swappy</strong> &bull; MIT License &bull; Built for Windows PowerShell 5.1+
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/SANTHAN-KUMAR/swappy" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/SANTHAN-KUMAR/swappy/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/SANTHAN-KUMAR/swappy/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        <a href="https://github.com/SANTHAN-KUMAR/swappy/blob/main/NOTICE.md" target="_blank" rel="noopener">Notices</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

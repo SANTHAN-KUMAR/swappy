@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santhan-kumar.github.io/swappy/sitemap.xml
