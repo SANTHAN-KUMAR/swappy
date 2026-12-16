@@ -1,17 +1,15 @@
 #requires -Version 5.1
-# agy-as - launch agy under a chosen account, resuming this folder's conversation.
+# agy-as - launch agy under a chosen account, with optional conversation resume.
 # Usage: agy-as <account> [agy args...]   |   agy-as list / current / usage / rotate
 
-# Native tools (agy-auth) write notices to stderr. Windows PowerShell 5.1 turns
-# native stderr into ErrorRecords; with 'Stop' that aborts the launcher. Keep it
-# permissive and check $LASTEXITCODE explicitly instead.
 $ErrorActionPreference = 'Continue'
+. (Join-Path $PSScriptRoot 'common.ps1')
 
 $raw = @($args)
 
 function Show-Usage {
     @'
-agy-as - run agy as a chosen account, resuming this folder's last conversation
+agy-as - run agy as a chosen account
 
   agy-as work                          switch CLI to "work", start a NEW conversation
   agy-as work -c                       switch, resume this folder's last conversation
@@ -24,6 +22,8 @@ agy-as - run agy as a chosen account, resuming this folder's last conversation
   agy-as current                       which account agy is using now
   agy-as usage [account]               quota groups
   agy-as rotate                        switch to an account with quota left
+  agy-as login [--alias <name>]        sign in a new account
+  agy-as remove <account>              remove a stored account
 
 Notes
   * Default is a fresh chat. Add -c (or --conversation <id>) to continue one.
@@ -33,32 +33,11 @@ Notes
 }
 
 function Resolve-Agy {
-    $cmd = Get-Command agy -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($cmd) { return $cmd.Source }
+    $cmd = Get-Tool 'agy'
+    if ($cmd) { return $cmd }
     $fallback = Join-Path $env:LOCALAPPDATA 'agy\bin\agy.exe'
     if (Test-Path -LiteralPath $fallback) { return $fallback }
     throw "agy not found on PATH."
-}
-
-function Get-AgyAuth {
-    # Prefer the copy shipped next to this script (no Node/npm needed).
-    $bundled = Join-Path $PSScriptRoot 'agy-auth.exe'
-    if (Test-Path -LiteralPath $bundled) { return $bundled }
-    foreach ($name in @('agy-auth.exe', 'agy-auth.cmd', 'agy-auth')) {
-        $c = Get-Command $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($c) { return $c.Source }
-    }
-    throw "agy-auth not found. Run install.ps1 first (or: npm i -g @fikrilal/agy-auth)."
-}
-
-function Invoke-NativeCapture {
-    param([string] $Exe, [string[]] $Arguments)
-    $lines = & $Exe @Arguments 2>&1
-    $code = $LASTEXITCODE
-    $text = @($lines | ForEach-Object {
-        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { [string]$_ }
-    })
-    return [pscustomobject]@{ Code = $code; Text = $text }
 }
 
 if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) {
@@ -66,18 +45,29 @@ if ($raw.Count -eq 0 -or $raw[0] -in @('-h', '--help', 'help', '/?', '-?')) {
     exit 0
 }
 
-# ---- passthrough: anything agy-auth itself owns ----------------------------
+if ($raw[0] -in @('-v', '--version')) {
+    Write-Host ("agy-as v{0}" -f (Get-AiAsVersion))
+    exit 0
+}
+
+# ---- passthrough: commands owned by agy-auth -------------------------------
 $head = ([string]$raw[0]).ToLowerInvariant()
-if ($head -in @('list', 'ls', 'current', 'status', 'usage', 'rotate', 'clean', 'version', 'path', 'paths', 'export', 'import', 'add', 'login', 'alias')) {
+$authCommands = @(
+    'list', 'ls', 'current', 'status', 'usage', 'rotate', 'clean',
+    'version', 'path', 'paths', 'export', 'import', 'add', 'login',
+    'alias', 'remove', 'rm'
+)
+if ($head -in $authCommands) {
     $rest = @()
     if ($raw.Count -gt 1) { $rest = $raw[1..($raw.Count - 1)] }
-    $auth = Get-AgyAuth
-    $r = Invoke-NativeCapture -Exe $auth -Arguments @(@($head) + $rest)
+    $auth = Get-AgyAuthExe -BinDir $PSScriptRoot
+    if (-not $auth) { throw "agy-auth not found. Re-run installer or check vendor\agy-auth.exe." }
+    $r = Invoke-Captured -Exe $auth -Arguments @(@($head) + $rest)
     $r.Text | ForEach-Object { Write-Host $_ }
     exit $r.Code
 }
 
-# ---- account = first non-flag token; everything else is a flag/arg ---------
+# ---- account = first non-flag token; everything else is forwarded ----------
 $account = $null
 $tail = New-Object System.Collections.Generic.List[string]
 foreach ($a in $raw) {
@@ -91,29 +81,27 @@ if (-not $account) {
 }
 
 $dryRun = $false
-$newChat = $false
 $pass = New-Object System.Collections.Generic.List[string]
 foreach ($a in $tail) {
     if ($a -match '^(--dry-run|--whatif|-WhatIf)$') { $dryRun = $true; continue }
-    if ($a -match '^(--new|-new|--fresh|-fresh)$') { $newChat = $true; continue }
+    if ($a -match '^(--new|-new|--fresh|-fresh)$') { continue }
     if ($a -eq '--') { continue }
     $pass.Add($a)
 }
 
-# Default is a NEW conversation. Resume only when you ask for it with -c/--continue
-# or an explicit --conversation <id>. Those flags are forwarded to agy untouched.
 $resuming = $false
 foreach ($a in $pass) {
-    if ($a -match '^(-c|--continue|--conversation|--conversation=.+)$') { $resuming = $true; break }
+    if ($a -match '^(-c|--continue|-r|--resume|--conversation|--conversation=.+)$') {
+        $resuming = $true
+        break
+    }
 }
 
-$final = New-Object System.Collections.Generic.List[string]
-foreach ($a in $pass) { $final.Add($a) }
-
+$final = $pass.ToArray()
 $agy = Resolve-Agy
 
 if ($dryRun) {
-    $why = if ($resuming) { 'yes (you passed -c / --continue / --conversation)' } else { 'no (new conversation - default)' }
+    $why = if ($resuming) { 'yes (resume flag provided)' } else { 'no (new conversation - default)' }
     Write-Host ("account : {0}" -f $account)
     Write-Host ("folder  : {0}" -f (Get-Location).Path)
     Write-Host ("resume  : {0}" -f $why)
@@ -122,17 +110,18 @@ if ($dryRun) {
 }
 
 # ---- switch, then launch ---------------------------------------------------
-$auth = Get-AgyAuth
-$sw = Invoke-NativeCapture -Exe $auth -Arguments @('switch', $account, '--target', 'cli')
+$auth = Get-AgyAuthExe -BinDir $PSScriptRoot
+if (-not $auth) { throw "agy-auth not found. Re-run installer or check vendor\agy-auth.exe." }
+$sw = Invoke-Captured -Exe $auth -Arguments @('switch', $account, '--target', 'cli')
 if ($sw.Code -ne 0) {
     $sw.Text | Where-Object { $_ } | ForEach-Object { Write-Host $_ }
-    Write-Host ("agy-as: could not switch to '{0}' (see agy-auth list)." -f $account) -ForegroundColor Red
+    Write-Err ("agy-as: could not switch to '{0}' (run 'agy-as list' to see saved accounts)." -f $account)
     exit 1
 }
 $who = $sw.Text | Where-Object { $_ -match 'Switched to' } | Select-Object -First 1
-if ($who) { Write-Host $who -ForegroundColor DarkGray }
-if ($resuming) { Write-Host "  resuming this folder's last conversation (-c)." -ForegroundColor DarkGray }
-else { Write-Host "  starting a new conversation (add -c to resume this folder's last chat)." -ForegroundColor DarkGray }
+if ($who) { Write-Muted $who.Trim() }
+if ($resuming) { Write-Muted "resuming conversation." }
+else { Write-Muted "starting a new conversation (add -c to resume this folder's last chat)." }
 
 & $agy @final
 exit $LASTEXITCODE

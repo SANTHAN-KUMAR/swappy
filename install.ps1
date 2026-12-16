@@ -7,7 +7,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-function Say([string] $Message, [string] $Color = 'Gray') { Write-Host $Message -ForegroundColor $Color }
+function Say([string] $Message = '', [string] $Color = 'Gray') {
+    Write-Host $Message -ForegroundColor $Color
+}
 
 Say ''
 Say '  AI CLI Account Switcher - installer' 'Cyan'
@@ -19,6 +21,7 @@ if (-not [Environment]::Is64BitOperatingSystem) { throw 'This package needs 64-b
 
 $src = Join-Path $PSScriptRoot 'src'
 $files = @(
+    'common.ps1',
     'ai-as.cmd', 'ai-as.ps1',
     'auto-as.cmd', 'auto-as.ps1',
     'agy-as.cmd', 'agy-as.ps1',
@@ -61,7 +64,9 @@ if (-not $NoPathUpdate) {
         $env:PATH = $env:PATH + ';' + $InstallDir
         Say '  Added install folder to your user PATH (new terminals only).' 'Green'
     }
-    else { Say '  PATH already contains the install folder.' 'Green' }
+    else {
+        Say '  PATH already contains the install folder.' 'Green'
+    }
 }
 
 $prev = $ErrorActionPreference
@@ -77,7 +82,13 @@ Say '  Detected CLIs:' 'Cyan'
 $any = $false
 foreach ($h in @('agy', 'codex', 'claude', 'opencode')) {
     $c = Get-Command $h -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($c) { $any = $true; Say ("    {0,-10} {1}" -f $h, $c.Source) } else { Say ("    {0,-10} not installed" -f $h) -ForegroundColor DarkGray }
+    if ($c) {
+        $any = $true
+        Say ("    {0,-10} {1}" -f $h, $c.Source)
+    }
+    else {
+        Say ("    {0,-10} not installed" -f $h) 'DarkGray'
+    }
 }
 if (-not $any) { Say '  None found yet - install any one of them later; no need to re-run this installer.' 'Yellow' }
 
@@ -88,7 +99,8 @@ Say '    ai-as setup         # guided one-time account sign-in'
 Say '    ai-as list          # all saved accounts'
 Say ''
 
-if (-not $NoSetup -and [Environment]::UserInteractive) {
+$skipSetup = $NoSetup -or ($env:AIAS_NO_SETUP -eq '1')
+if (-not $skipSetup -and [Environment]::UserInteractive) {
     $ans = Read-Host '  Run guided account setup now? [y/N]'
     if ($ans -match '^[yY]') { & (Join-Path $InstallDir 'ai-as.ps1') setup }
 }

@@ -1,30 +1,28 @@
-## AI CLI Account Switcher — v1.0.0
+## AI CLI Account Switcher — v1.1.0
 
-One installer, one command, many accounts. No Node/npm needed on the target PC.
+Polished codebase, bug fixes, live streaming failover, unit test suite, and hassle-free one-line installation options.
 
-### Download
-
-**`ai-cli-account-switcher-windows-x64.zip`** (below) — unzip, double-click `install.cmd`, say yes to guided setup.
-
-### What is inside
-
-- `ai-as` — one entry point for `agy`, Codex, Claude Code, OpenCode, and any CLI via encrypted env profiles
-- `agy-as`, `codex-as`, `claude-as`, `oc-as` — short direct launchers
-- `auto-as` — zero-touch quota failover: starts once, switches accounts, resumes the same conversation
-- bundled `agy-auth.exe` v0.5.3 (no npm install needed)
-- `install.cmd`, `uninstall.ps1`, README, MIT licence
-
-### Quick start
+### One-line install
 
 ```powershell
-ai-as setup
-ai-as list
-ai-as agy personal -c --dangerously-skip-permissions
-ai-as auto agy -p "finish the migration"    # fire-and-forget failover
+irm https://raw.githubusercontent.com/SANTHAN-KUMAR/ai-cli-account-switcher/main/get.ps1 | iex
 ```
 
-### Note
+Or via `uv` / `pip` / `npm` / `scoop` — see [README](https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher#quick-install-1-line).
 
-Quota failover works for print/scripted sessions, where a failed turn can be replayed with `-c`. Interactive full-screen TUI sessions cannot be intercepted mid-turn; switch between turns there.
+### What's new in v1.1.0
 
-Full docs: https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher#readme
+- **Codebase & modularity**: extracted shared `src/common.ps1` helper library, unified `codex-as` and `claude-as` via `Invoke-IsolatedCli`, added `--version` / `-v` across all CLIs, and respected `NO_COLOR`.
+- **Live output streaming in `auto-as`**: prints CLI output in real time while still detecting quota/rate-limit errors.
+- **Real CLI failover fixes**:
+  - `codex` retries now use `codex exec resume --last` (or `codex resume --last`).
+  - `claude` retries automatically pass `-c --allow-account-switch` in print mode.
+  - `opencode` skips `mcp_*` OAuth credentials by default (or accepts `--target <id>`).
+  - `Get-AgyAuthExe` now respects `PATH` directory order so test shims and user overrides work cleanly.
+- **Safety & UX**:
+  - `status` no longer creates an empty folder for nonexistent accounts.
+  - Account names are validated consistently on `remove` and `env` operations.
+  - Parent `CODEX_HOME` / `CLAUDE_CONFIG_DIR` / `env use` variables are always restored cleanly on exit.
+  - Added `ai-as env show` (inspect key names without exposing secrets) and `ai-as update`.
+  - Fixed `install.ps1` parameter bug when a CLI is not installed.
+- **Packaging & CI**: added `get.ps1`, `package.json` + `bin/*.js`, `pyproject.toml` + `ai_cli_account_switcher`, Scoop manifest, GitHub Actions CI & Release workflows, and `tests/unit.ps1`.

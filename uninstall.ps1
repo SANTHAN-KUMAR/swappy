@@ -9,6 +9,7 @@ Write-Host ''
 Write-Host '  AI CLI Account Switcher - uninstaller' -ForegroundColor Cyan
 
 $files = @(
+    'common.ps1',
     'ai-as.cmd', 'ai-as.ps1',
     'auto-as.cmd', 'auto-as.ps1',
     'agy-as.cmd', 'agy-as.ps1', 'agy-auth.exe',
@@ -19,7 +20,10 @@ $files = @(
 foreach ($f in $files) {
     foreach ($name in @($f, "$f.bak")) {
         $p = Join-Path $InstallDir $name
-        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host ("  removed {0}" -f $name) -ForegroundColor DarkGray }
+        if (Test-Path -LiteralPath $p) {
+            Remove-Item -LiteralPath $p -Force
+            Write-Host ("  removed {0}" -f $name) -ForegroundColor DarkGray
+        }
     }
 }
 
@@ -40,7 +44,10 @@ if ($RemoveAccounts) {
         (Join-Path $env:USERPROFILE '.claude-accounts'),
         (Join-Path $env:USERPROFILE '.ai-as')
     )) {
-        if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force; Write-Host ("  deleted {0}" -f $p) -ForegroundColor DarkGray }
+        if (Test-Path -LiteralPath $p) {
+            Remove-Item -LiteralPath $p -Recurse -Force
+            Write-Host ("  deleted {0}" -f $p) -ForegroundColor DarkGray
+        }
     }
 }
 else {

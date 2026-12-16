@@ -6,6 +6,7 @@ $t = Join-Path $env:TEMP 'ai-as-failover-sim'
 Remove-Item -LiteralPath $t -Recurse -Force -ErrorAction SilentlyContinue
 $bin = Join-Path $t 'bin'
 New-Item -ItemType Directory -Force -Path $bin | Out-Null
+Copy-Item (Join-Path $root 'src\common.ps1') (Join-Path $bin 'common.ps1') -Force
 Copy-Item (Join-Path $root 'src\auto-as.ps1') (Join-Path $bin 'auto-as.ps1') -Force
 
 $accounts = @(

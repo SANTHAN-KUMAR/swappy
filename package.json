@@ -1,0 +1,60 @@
+{
+  "name": "ai-cli-account-switcher",
+  "version": "1.1.0",
+  "description": "One command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows.",
+  "keywords": [
+    "ai",
+    "cli",
+    "account-switcher",
+    "claude",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "agy",
+    "quota-failover",
+    "windows"
+  ],
+  "homepage": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher#readme",
+  "bugs": {
+    "url": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher.git"
+  },
+  "license": "MIT",
+  "author": "SANTHAN-KUMAR",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "bin": {
+    "ai-cli-account-switcher": "bin/ai-as.js",
+    "ai-as": "bin/ai-as.js",
+    "agy-as": "bin/agy-as.js",
+    "codex-as": "bin/codex-as.js",
+    "claude-as": "bin/claude-as.js",
+    "oc-as": "bin/oc-as.js",
+    "auto-as": "bin/auto-as.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "vendor/",
+    "install.ps1",
+    "install.cmd",
+    "uninstall.ps1",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/smoke.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File tests/failover-sim.ps1"
+  }
+}
