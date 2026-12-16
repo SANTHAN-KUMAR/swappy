@@ -1,0 +1,31 @@
+{
+  "version": "1.1.0",
+  "description": "One command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows.",
+  "homepage": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher/releases/download/v1.1.0/ai-cli-account-switcher-windows-x64.zip",
+      "hash": "e494f30266813fe5b52b30d84c7cd8624f48235ae9075c3c4cc14897bb84416b"
+    }
+  },
+  "bin": [
+    "src/ai-as.cmd",
+    "src/agy-as.cmd",
+    "src/codex-as.cmd",
+    "src/claude-as.cmd",
+    "src/oc-as.cmd",
+    "src/auto-as.cmd"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/SANTHAN-KUMAR/ai-cli-account-switcher/releases/download/v$version/ai-cli-account-switcher-windows-x64.zip",
+        "hash": {
+          "url": "$url.sha256"
+        }
+      }
+    }
+  }
+}
