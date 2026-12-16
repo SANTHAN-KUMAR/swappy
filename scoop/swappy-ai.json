@@ -1,0 +1,31 @@
+{
+  "version": "1.2.0",
+  "description": "Swappy: one command, many accounts. Switch accounts and auto-failover quota across Antigravity (agy), Codex, Claude Code, OpenCode, and any CLI on Windows.",
+  "homepage": "https://github.com/SANTHAN-KUMAR/swappy",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/SANTHAN-KUMAR/swappy/releases/download/v1.2.0/swappy-windows-x64.zip",
+      "hash": "7a2d7f5bf4b3d9ada16462ea4bd925491385334e2a4d73d229a97bfde7e0d065"
+    }
+  },
+  "bin": [
+    "src/swappy.cmd",
+    "src/agy-as.cmd",
+    "src/codex-as.cmd",
+    "src/claude-as.cmd",
+    "src/oc-as.cmd",
+    "src/auto-as.cmd"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/SANTHAN-KUMAR/swappy/releases/download/v$version/swappy-windows-x64.zip",
+        "hash": {
+          "url": "$url.sha256"
+        }
+      }
+    }
+  }
+}
